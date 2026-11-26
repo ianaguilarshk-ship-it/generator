@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { DataSource } from 'typeorm';
-import * as path from 'path';
+import { Resume } from './entities/Resume';
+import { User } from './entities/User';
 
 const databaseUrl = process.env.DATABASE_URL || '';
 const needsSsl =
@@ -15,8 +16,11 @@ export const AppDataSource = new DataSource({
     ? process.env.DB_SYNCHRONIZE === 'true'
     : process.env.NODE_ENV !== 'production',
   logging: process.env.NODE_ENV === 'development',
-  entities: [path.join(__dirname, 'entities', '*.{ts,js}')],
+  // Listed explicitly (not a folder glob) so Vercel's bundler includes them.
+  entities: [User, Resume],
   migrations: [],
   subscribers: [],
   ssl: needsSsl ? { rejectUnauthorized: false } : false,
+  // Each Vercel instance keeps its own small pool; the Supabase pooler does the real pooling.
+  extra: { max: Number(process.env.DB_POOL_MAX) || (process.env.VERCEL ? 3 : 10) },
 }); 

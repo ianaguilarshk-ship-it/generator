@@ -8,7 +8,7 @@ import { Resume } from '../entities/Resume';
  *
  * - "database" (default): table resume_file in the app's Postgres database, one row per resume,
  *   deleted automatically with its resume (ON DELETE CASCADE). resume.docxFileName is only the
- *   download name. Works on hosts whose disk is wiped on restart (Render, Vercel).
+ *   download name. Works on hosts with no persistent disk (Vercel).
  * - "local" (STORAGE_DRIVER=local, dev only): files in ./output named resume.docxFileName.
  *
  * Job descriptions are not stored as files: the text is in the resume row.
