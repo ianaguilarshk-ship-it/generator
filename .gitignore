@@ -1,0 +1,23 @@
+# dependencies / builds
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+vite.config.ts.timestamp-*
+
+# secrets
+.env
+.env.*
+!.env.sample
+!.env.example
+
+# generated resumes contain personal data - never commit
+resume-be-main/output/
+
+# local tooling, logs, deploy artifacts
+.tools/
+.run-logs/
+deploy/
+*.log
+.vercel/
+.DS_Store

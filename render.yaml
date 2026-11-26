@@ -1,0 +1,34 @@
+# Render Blueprint for the backend API (https://render.com/docs/blueprint-spec).
+# Render > New > Blueprint > pick this repo. Values marked `sync: false` are asked for once.
+services:
+  - type: web
+    name: resume-api
+    runtime: node
+    plan: free
+    region: ohio # closest to the Supabase database (us-east-2)
+    rootDir: resume-be-main
+    # NODE_ENV=production would skip devDependencies (TypeScript), so include them for the build.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DB_SYNCHRONIZE
+        value: "false"
+      - key: LLM_PROVIDER
+        value: openai
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: ADMIN_EMAIL
+        value: admin@gmail.com
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Add CORS_ORIGINS (your two Vercel URLs, comma-separated) after the frontends are created.
